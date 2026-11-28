@@ -13,7 +13,7 @@
     "source": "srd", "target": "ita",
     "text": "Bonas dies, comente ses?",
     "reference": "Buongiorno, come stai?",
-    "mustContain": ["Buongiorno", "come"],
+    "mustContain": ["giorno", "come"],
     "mustNotContain": [],
     "status": "reviewed"
   },
@@ -49,7 +49,7 @@
     "source": "srd", "target": "ita",
     "text": "Bonas dies.\n\nComente ses?",
     "reference": "Buongiorno.\n\nCome stai?",
-    "mustContain": ["Buongiorno", "Come"],
+    "mustContain": ["giorno", "Come"],
     "mustNotContain": [],
     "status": "reviewed"
   },

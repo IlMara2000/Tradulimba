@@ -1,6 +1,6 @@
 {
-  "ita->srd": { "chrf": 0.00 },
-  "srd->ita": { "chrf": 0.00 },
-  "ita->eng": { "chrf": 0.00 },
-  "srd->eng": { "chrf": 0.00 }
+  "ita->srd": { "chrf": 0.76 },
+  "srd->ita": { "chrf": 0.66 },
+  "ita->eng": { "chrf": 0.98 },
+  "srd->eng": { "chrf": 0.98 }
 }

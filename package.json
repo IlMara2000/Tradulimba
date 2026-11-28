@@ -9,7 +9,7 @@
         "build": "vite build && node scripts/copy-online-studio.mjs",
         "lint": "eslint . --max-warnings=0",
         "lint:fix": "eslint . --fix",
-        "test": "node --test tests/*.node.test.js",
+        "test": "node --env-file-if-exists=.env.local --test tests/*.node.test.js",
         "test:e2e": "node --test tests/voiceE2E.node.test.js",
         "typecheck": "tsc -p ./jsconfig.json",
         "preview": "vite preview",
