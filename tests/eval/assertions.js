@@ -7,6 +7,14 @@ const paragraphs = (s) => s.split(/\n\s*\n/).length;
 const startsUpper = (s) => /^[A-ZÀÈÉÌÒÙ]/.test(s.trim());
 const endsSentence = (s) => /[.!?…]$/.test(s.trim());
 
+const safeRegexTest = (pattern, text) => {
+  try {
+    return new RegExp(pattern).test(text)
+  } catch {
+    return text.includes(pattern)
+  }
+}
+
 export function checkInvariants({ text, output, reference, mustContain = [], mustNotContain = [] }) {
   const t = String(text ?? '');
   const o = String(output ?? '');
@@ -22,7 +30,14 @@ export function checkInvariants({ text, output, reference, mustContain = [], mus
     }
   }
 
-  for (const term of mustContain) if (!o.includes(term)) failures.push(`missing-term: ${term}`);
+  // Un termine può essere un'alternativa: "A|B" passa se A o B è presente.
+  // I termini senza «|» restano match letterali (sottostringa).
+  for (const term of mustContain) {
+    const present = term.includes('|')
+      ? safeRegexTest(term, o)
+      : o.includes(term)
+    if (!present) failures.push(`missing-term: ${term}`)
+  }
   for (const term of mustNotContain) if (o.includes(term)) failures.push(`forbidden-term: ${term}`);
 
   for (const n of new Set(r.match(NUMBER) ?? [])) {

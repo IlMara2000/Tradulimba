@@ -61,6 +61,14 @@ test('casi: struttura valida e copertura soglie', () => {
   }
 });
 
+test('invarianti: alternativa in mustContain passa se una delle forme è presente', () => {
+  const base = reviewed.find((x) => x.id === 'srd-ita-2');
+  const c = { ...base, mustContain: ['Buongiorno|Buon giorno'] };
+  assert.deepEqual(checkInvariants({ ...c, output: 'Buon giorno, come sei?' }), []);
+  const failures = checkInvariants({ ...c, output: 'Ciao, come sei?' });
+  assert.ok(failures.some((f) => f.startsWith('missing-term')), failures.join(', '));
+});
+
 // Rete e gateway: spento per default, si attiva con TRANSLATION_EVAL_LIVE=1.
 test('live: qualità traduzioni', { skip: process.env.TRANSLATION_EVAL_LIVE !== '1' }, async () => {
   const { translateText } = await import('../api/_translator.js');
