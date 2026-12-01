@@ -1563,8 +1563,8 @@ main { position: relative; }
 }
 
 .nara-promo__identity > div { display: grid; gap: 4px; }
-.nara-promo__identity strong { font-size: clamp(28px, 4vw, 43px); letter-spacing: -0.08em; }
-.nara-promo__copy h2 { max-width: 560px; margin: 0; font-size: clamp(27px, 3.7vw, 48px); line-height: 1.03; letter-spacing: -0.055em; }
+.nara-promo__identity strong { font-size: clamp(30px, 4vw, 50px); letter-spacing: -0.08em; }
+.nara-promo__copy h2 { max-width: 560px; margin: 0; font-size: clamp(28px, 3.9vw, 56px); line-height: 1.05; letter-spacing: -0.055em; }
 .nara-promo__copy p { margin: 14px 0 0; color: var(--ink-soft); }
 
 .nara-promo__levels {
