@@ -78,6 +78,8 @@ npm run typecheck
 npm run build
 ```
 
+I PDF di confronto del CSS (`docs/confronto-css-precedente.pdf` e `docs/confronto-css-attuale.pdf`) si rigenerano con `npm run docs:css-pdf`, che richiede Chrome, Chromium o Edge — o il loro percorso nella variabile `CHROME_BIN`.
+
 ## Registrazione della voce
 
 Il [copione completo](docs/copione-registrazione-voce.md) divide la registrazione in fasi: fonetica di base, frasi naturali, numeri e date, parole moderne, prosodia e blocchi separati per campidanese e logudorese. Le registrazioni non vanno inviate a un fornitore senza consenso esplicito del parlante e verifica delle condizioni d’uso.

@@ -13,8 +13,8 @@
 // quello attuale viene dal file di lavoro e riporta il commit che lo ha
 // modificato per ultimo, così l'intestazione non cambia a ogni commit di docs.
 
-import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -68,6 +68,34 @@ const findChrome = () => {
   return found
 }
 
+const hasCommit = (root, ref) => {
+  try {
+    execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { cwd: root, stdio: 'ignore' })
+    return true
+  } catch {
+    return false
+  }
+}
+
+const isShallow = (root) => {
+  try {
+    return git(root, 'rev-parse', '--is-shallow-repository') === 'true'
+  } catch {
+    return false
+  }
+}
+
+const missingCommitError = (root, ref) => new Error([
+  `Il commit ${ref}, che contiene il CSS precedente al redesign, non è presente in questo repository.`,
+  isShallow(root)
+    ? 'Il clone è shallow: la storia non scaricata non include quel commit.'
+    : 'Il commit non è raggiungibile dai ref locali.',
+  'Recupera la storia completa e riprova:',
+  '  git fetch --unshallow',
+  'Se il clone non è shallow, prova a scaricare i ref del remoto:',
+  '  git fetch origin main',
+].join('\n'))
+
 const readCss = (target, root) => {
   if (!target.ref) {
     return {
@@ -75,9 +103,10 @@ const readCss = (target, root) => {
       commit: git(root, 'log', '-1', '--format=%h', '--', 'src/index.css'),
     }
   }
+  if (!hasCommit(root, target.ref)) throw missingCommitError(root, target.ref)
   return {
     css: execFileSync('git', ['show', `${target.ref}:src/index.css`], { cwd: root, encoding: 'utf8' }),
-    commit: git(root, 'rev-parse', '--short', target.ref),
+    commit: git(root, 'rev-parse', '--short', `${target.ref}^{commit}`),
   }
 }
 
@@ -117,7 +146,7 @@ ${rows}
 const countPages = (file) => (readFileSync(file, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length
 
 const printPdf = (chrome, htmlPath, pdfPath, profileDir) => {
-  execFileSync(chrome, [
+  const result = spawnSync(chrome, [
     '--headless=new',
     '--disable-gpu',
     '--no-first-run',
@@ -126,9 +155,20 @@ const printPdf = (chrome, htmlPath, pdfPath, profileDir) => {
     '--no-pdf-header-footer',
     `--print-to-pdf=${pdfPath}`,
     pathToFileURL(htmlPath).href,
-  ], { stdio: 'ignore' })
+  ], { encoding: 'utf8' })
 
-  if (!existsSync(pdfPath)) throw new Error(`Il browser non ha scritto ${pdfPath}`)
+  if (result.error) {
+    throw new Error(`Non riesco ad avviare il browser ${chrome}: ${result.error.message}`)
+  }
+
+  if (result.status !== 0 || !existsSync(pdfPath)) {
+    const output = `${result.stdout || ''}${result.stderr || ''}`.trim()
+    throw new Error([
+      `Il browser non ha scritto ${path.basename(pdfPath)} (codice di uscita ${result.status ?? 'sconosciuto'}).`,
+      output ? `Output del browser:\n${output}` : 'Il browser non ha prodotto alcun output.',
+      `Browser usato: ${chrome}. Imposta CHROME_BIN se il percorso non è quello giusto.`,
+    ].join('\n'))
+  }
 }
 
 const main = () => {
@@ -153,9 +193,12 @@ const main = () => {
       const { lines, html } = buildHtml(target.title, commit, css, target.note)
       const htmlPath = path.join(workDir, `${path.basename(target.out, '.pdf')}.html`)
       writeFileSync(htmlPath, html, 'utf8')
-      const pdfPath = path.join(root, target.out)
-      printPdf(chrome, htmlPath, pdfPath, profileDir)
-      console.log(`- ${target.out} · ${commit} · ${lines} righe · ${countPages(pdfPath)} pagine`)
+      // Stampa in una cartella temporanea: un PDF già committato resta intatto
+      // se il browser fallisce.
+      const stagedPdf = path.join(workDir, path.basename(target.out))
+      printPdf(chrome, htmlPath, stagedPdf, profileDir)
+      copyFileSync(stagedPdf, path.join(root, target.out))
+      console.log(`- ${target.out} · ${commit} · ${lines} righe · ${countPages(stagedPdf)} pagine`)
     }
   } finally {
     rmSync(workDir, { recursive: true, force: true })
@@ -166,5 +209,10 @@ const isMain = process.argv[1]
   && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
 
 if (isMain) {
-  main()
+  try {
+    main()
+  } catch (error) {
+    console.error(error.message || error)
+    process.exitCode = 1
+  }
 }
