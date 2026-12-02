@@ -255,9 +255,7 @@ function NaraLesson({ level, session, onSelect, onCheck, onContinue }) {
             </div>
           </div>
         ) : (
-          <span className="nara-answer-tray__hint">
-            {session.selectedIndex === null ? 'Scegli una risposta per continuare.' : 'Controlla la risposta.'}
-          </span>
+          <span className="nara-answer-tray__hint">Scegli una risposta per continuare.</span>
         )}
         <button
           type="button"
