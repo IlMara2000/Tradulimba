@@ -19,8 +19,8 @@ export default function NaraPromo({ onPlay, onWarmup }) {
         </div>
       </div>
       <div className="nara-promo__copy">
-        <h2 id="nara-promo-title">Undici passi per iniziare a parlare sardo.</h2>
-        <p>Dieci lezioni in Limba Sarda Comuna e una sul campidanese. Tre vite, nessuna fretta.</p>
+        <h2 id="nara-promo-title">Dieci passi per iniziare a parlare sardo.</h2>
+        <p>Lezioni brevi, tre vite e un percorso base in Limba Sarda Comuna.</p>
         <div
           className="nara-promo__levels"
           role="progressbar"

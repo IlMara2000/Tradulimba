@@ -93,11 +93,11 @@ function NaraMap({ progress, onStart }) {
       <section className="nara-map__intro">
         <div>
           <span className="eyebrow">Sentiero base · LSC</span>
-          <h1 ref={titleRef} tabIndex={-1}>Parola dopo parola,{' '}<br />la limba si fa vicina.</h1>
+          <h1 ref={titleRef} tabIndex={-1}>Parola dopo parola,<br />la limba si fa vicina.</h1>
         </div>
         <div className="nara-map__summary">
           <Star size={21} fill="currentColor" />
-          <div><strong>{completedCount === 0 ? 'Pronti, via!' : `${completedCount} di ${NARA_LEVELS.length}`}</strong><small>{completedCount === 0 ? 'Inizia dai saluti' : 'Livelli completati'}</small></div>
+          <div><strong>{completedCount === 0 ? 'Pronti, via!' : `${completedCount} di 10`}</strong><small>{completedCount === 0 ? 'Inizia dai saluti' : 'Livelli completati'}</small></div>
         </div>
       </section>
 
