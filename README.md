@@ -8,7 +8,41 @@ Release stabile del traduttore web pubblico italiano ↔ sardo, con scelta espli
 
 Il frontend non importa Supabase, non richiede un account e conserva le traduzioni recenti soltanto nel `localStorage` del browser. Il backend storico resta separato come archivio e non viene modificato.
 
-Il design usa un neomorfismo minimale con una palette ispirata ai colori della Sardegna: blu, verde, giallo e arancio su superfici grigio-perla. Marchio e icona sono originali.
+## Design
+
+Il frontend usa un neomorfismo pastello a contrasti corretti, con una palette ispirata ai colori della Sardegna (mare, macchia, grano, terracotta, pietra calcarea e granito). I nomi dei livelli di contrasto sono dichiarati in `src/index.css` e rifatti per la versione IPER PRO del tema.
+
+Palette di marca (variabili CSS in `:root`):
+
+- superficie rata `#f2ede2` (`--surface` / `--limestone`), tonalità pietra calcarea
+- rientro `#1a3340` (`--ink`), quasi nero mare
+- blu mare `#0a5a78` (`--blue` / `--sea`)
+- verde macchia `#4a6b35` (`--green` / `--maquis`)
+- grano `#c99a14` (`--yellow` / `--wheat`)
+- terracotta `#b85322` (`--orange` / `--terracotta`)
+- terra `#8f3614` (`--earth`)
+- granito `#7a7468` (`--granite`)
+
+Tipografia:
+
+- titoli e display: `--font-display` = `Iowan Old Style`, `Palatino Linotype`, `Book Antiqua`, Palatino, Georgia, `Times New Roman`, serif (serif di sistema, nessun font remoto)
+- corpo: `--font-body` = `Avenir Next`, `Helvetica Neue`, `ui-sans-serif`, `system-ui`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, sans-serif
+
+Garanzie di coerenza dei loghi e delle icone:
+
+- il marchio nell'header e nei modali usa le stesse variabili cromatiche del tema (verde, grano, terracotta, blu), quindi segue il redesign senza file separati
+- l'icona del sito è lo stesso marchio vettoriale del favicon (`public/favicon.svg`, `public/favicon-small.svg`) con la palette IPER PRO
+- tutte le icone raster (favicon 96, web-app 192 e 512, apple-touch-icon 180, icona 1024, favicon.ico multi-frame 16/32/48/64, card social 1200×630) sono rigenerate dal generatore `scripts/generate-icons.py` a partire dai due SVG, quindi coerenti tra loro e con il tema
+- il manifest PWA dichiara il 512 sia come `any` che come `maskable` su immagine dedicata centrata con margini sicuri (`public/web-app-manifest-512x512-maskable.png`), così il recut a forma di cerchio non taglia il soggetto
+- `theme_color` e `background_color` del manifest e il `<meta name="theme-color">` di `index.html` sono `#f2ede2`, coerenti con la superficie del tema
+- nessuna icona introduce colori esterni alla palette dichiarata
+
+Vincoli di implementazione:
+
+- nessun font remoto: CSP `font-src 'self'`, quindi `--font-display` e `--font-body` usano solo famiglie di sistema
+- conteggio NARA: 11 livelli
+- mono di gioco e di guida: almeno 11 px
+- il favicon.svg rimane vettoriale e aggiornato (viewBox 128×128, fiocco con coda e quattro barre verticali)
 
 ## Motore linguistico
 

@@ -4,7 +4,7 @@
        anche a 16 px la nuvoletta non si sfalda. Rispetto all'icona grande le
        barre sono più alte e il punto è omesso, perché a queste taglie
        diventerebbe un blob e ruberebbe spazio alle barre. -->
-  <rect width="16" height="16" fill="#EEF0F2"/>
+  <rect width="16" height="16" fill="#F2EDE2"/>
 
   <!-- Nuvoletta con la coda: corpo 1..15 × 2..11, coda larga 4 unità e alta 3,
        abbastanza da restare un triangolo leggibile anche a 16 px. -->
@@ -13,9 +13,9 @@
 
   <!-- Quattro barre da 2 px con 1 px di spazio, appoggiate a y=10. -->
   <g shape-rendering="crispEdges">
-    <rect x="3" y="6" width="2" height="4" fill="#4B7721"/>
-    <rect x="6" y="4" width="2" height="6" fill="#F4AA0A"/>
-    <rect x="9" y="6" width="2" height="4" fill="#F58214"/>
-    <rect x="12" y="4" width="2" height="6" fill="#2A6684"/>
+    <rect x="3" y="6" width="2" height="4" fill="#4A6B35"/>
+    <rect x="6" y="4" width="2" height="6" fill="#C99A14"/>
+    <rect x="9" y="6" width="2" height="4" fill="#B85322"/>
+    <rect x="12" y="4" width="2" height="6" fill="#0A5A78"/>
   </g>
 </svg>

@@ -9,8 +9,8 @@
   "display": "standalone",
   "orientation": "any",
   "categories": ["education", "utilities"],
-  "theme_color": "#eef0f2",
-  "background_color": "#eef0f2",
+  "theme_color": "#f2ede2",
+  "background_color": "#f2ede2",
   "icons": [
     {
       "src": "/favicon.svg",
@@ -31,7 +31,7 @@
       "purpose": "any"
     },
     {
-      "src": "/web-app-manifest-512x512.png",
+      "src": "/web-app-manifest-512x512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
