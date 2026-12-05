@@ -28,7 +28,7 @@ Tipografia:
 - titoli e display: `--font-display` = `Iowan Old Style`, `Palatino Linotype`, `Book Antiqua`, Palatino, Georgia, `Times New Roman`, serif (serif di sistema, nessun font remoto)
 - corpo: `--font-body` = `Avenir Next`, `Helvetica Neue`, `ui-sans-serif`, `system-ui`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, sans-serif
 
-Garanzie di coerenza dei loghi e delle icone:
+Coerenza dei loghi e delle icone:
 
 - il marchio nell'header e nei modali usa le stesse variabili cromatiche del tema (verde, grano, terracotta, blu), quindi segue il redesign senza file separati
 - l'icona del sito è lo stesso marchio vettoriale del favicon (`public/favicon.svg`, `public/favicon-small.svg`) con la palette IPER PRO

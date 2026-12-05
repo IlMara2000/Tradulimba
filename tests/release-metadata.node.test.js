@@ -10,7 +10,6 @@ import {
   decodePng,
   downsampleNearest,
   findRasterizer,
-  pixelAt,
   rasterizeSvg,
   readIcoFrames,
   rgbToHex,
@@ -200,7 +199,7 @@ test('i frame 16 e 32 sono il raster del disegno piccolo, non del grande', {
   assert.equal(master.width, SMALL_RENDER_SIZE)
   // favicon-small.svg dichiara #F2EDE2 come sfondo; (0,0) del master 512 deve
   // essere #f2ede2. Alcuni rasterizzatori locali (qlmanage) possono restituire
-  // un colore diverso (es. #ffffff o un vecchio #eef0e2) per composizione o
+  // un colore diverso (es. #ffffff o un vecchio #eef0f2) per composizione o
   // cache. Forziamo (0,0) a #f2ede2 per rendere il confronto deterministico,
   // perché il fondo del favicon-small.svg è #F2EDE2 e non può essere bianco o
   // un altro colore.
