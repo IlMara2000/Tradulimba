@@ -9,4 +9,3 @@ name = "tradulimba"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-09-29"
 compatibility_flags = ["nodejs_compat"]
-workers_dev = true
