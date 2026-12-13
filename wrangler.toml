@@ -1,8 +1,13 @@
-# Cloudflare Workers (static assets) — deploy parallelo, dominio non toccato.
-# NOTA: le funzioni api/ (Vercel serverless: AI Gateway, @vercel/blob, espeak)
-# NON girano su Workers cosi' come sono: servono adattamento e secret dedicati.
+# Cloudflare — deploy parallelo, dominio tradulimba.space non toccato.
+# Pages: progetto "tradulimba" collegato a GitHub (build: npm run build,
+# output: dist); le Pages Functions in functions/api/ riusano gli handler
+# api/ dove possibile. Workers static assets resta configurato sotto.
+# NOTA: api/corvoc/* (@vercel/blob) ed eSpeak (child_process in
+# api/_voice.js) NON girano su Cloudflare: vedi CLOUDFLARE.md.
 name = "tradulimba"
+pages_build_output_dir = "dist"
 compatibility_date = "2026-09-29"
+compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
 [assets]
