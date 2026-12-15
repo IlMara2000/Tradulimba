@@ -14,7 +14,7 @@ const DIRECT_AI_HOST = /api\.groq\.com/
 
 const clientFiles = () => {
   const files = [path.join(root, 'index.html')]
-  for (const entry of readdirSync(path.join(root, 'src'), { recursive: true })) {
+  for (const entry of readdirSync(path.join(root, 'src'), { recursive: true, encoding: 'utf8' })) {
     if (/\.(?:js|jsx)$/.test(entry)) files.push(path.join(root, 'src', entry))
   }
   return files
