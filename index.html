@@ -7,10 +7,10 @@
     <meta name="color-scheme" content="light" />
     <meta name="application-name" content="TraduLimba" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="description" content="TraduLimba traduce tra italiano e sardo, con LSC, campidanese e logudorese." />
+    <meta name="description" content="TraduLimba traduce tra italiano e sardo: Limba Sarda Comuna come norma scritta, campidanese e logudorese come adattamenti assistiti da verificare." />
     <link rel="canonical" href="https://tradulimba.space/" />
-    <meta property="og:title" content="TraduLimba — Il sardo, in tutte le sue voci" />
-    <meta property="og:description" content="Traduci tra italiano e sardo scegliendo la varietà più vicina a te." />
+    <meta property="og:title" content="TraduLimba, il sardo in tutte le sue voci" />
+    <meta property="og:description" content="Traduci tra italiano e sardo: Limba Sarda Comuna come norma scritta, campidanese e logudorese come adattamenti assistiti." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:url" content="https://tradulimba.space/" />
@@ -20,8 +20,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="TraduLimba, traduttore tra italiano e sardo" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TraduLimba — Il sardo, in tutte le sue voci" />
-    <meta name="twitter:description" content="Traduci tra italiano e sardo scegliendo la varietà più vicina a te." />
+    <meta name="twitter:title" content="TraduLimba, il sardo in tutte le sue voci" />
+    <meta name="twitter:description" content="Traduci tra italiano e sardo: Limba Sarda Comuna come norma scritta, campidanese e logudorese come adattamenti assistiti." />
     <meta name="twitter:image" content="https://tradulimba.space/tradulimba-social.png" />
     <meta name="twitter:image:alt" content="TraduLimba, traduttore tra italiano e sardo" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -29,7 +29,7 @@
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
-    <title>TraduLimba — Traduttore italiano sardo</title>
+    <title>TraduLimba, traduttore italiano sardo</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TraduLimba","url":"https://tradulimba.space/","description":"Traduttore web tra italiano e sardo con Limba Sarda Comuna e adattamenti assistiti per campidanese e logudorese.","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["it","sc"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
     <style>
       html, body, #root { min-height: 100%; margin: 0; background: #f2ede2; }
@@ -37,12 +37,17 @@
       .boot-fallback div { text-align: center; }
       .boot-fallback img { width: 64px; height: 64px; }
       .boot-fallback strong { display: block; margin-top: 14px; font-size: 22px; }
-      .boot-fallback span { display: block; margin-top: 5px; color: #5d6b74; font-size: 12px; }
+      .boot-fallback span { display: block; margin-top: 5px; color: #46575f; font-size: 12px; }
+      .boot-fallback--static p { max-width: 420px; margin: 14px auto 0; color: #46575f; font-size: 14px; line-height: 1.55; }
+      .boot-fallback--static .boot-fallback__example { margin-top: 12px; padding: 12px 14px; border-radius: 12px; color: #1a3340; background: #f8f4ea; }
+      .boot-fallback--static .boot-fallback__example em { font-style: normal; font-weight: 600; }
+      .boot-fallback--static a { display: inline-block; margin-top: 16px; padding: 10px 16px; border-radius: 10px; color: #fff; background: #0a5a78; font-weight: 700; text-decoration: none; }
+      noscript .boot-fallback { min-height: 0; padding-block: 32px; }
     </style>
   </head>
   <body>
     <div id="root">
-      <div class="boot-fallback" aria-label="Caricamento di TraduLimba">
+      <div class="boot-fallback boot-fallback--loading" role="status" aria-live="polite" aria-label="Caricamento di TraduLimba">
         <div>
           <img src="/favicon.svg" alt="" />
           <strong>TraduLimba</strong>
@@ -50,6 +55,29 @@
         </div>
       </div>
     </div>
+    <template id="boot-static-fallback">
+      <div class="boot-fallback boot-fallback--static" role="alert">
+        <div>
+          <img src="/favicon.svg" alt="" />
+          <strong>TraduLimba</strong>
+          <p>Il traduttore non si è caricato. Controlla la connessione e ricarica la pagina.</p>
+          <p class="boot-fallback__example">Esempio LSC: <em>Buongiorno, come stai?</em> → <strong lang="sc">Bonas dies, comente ses?</strong></p>
+          <a href="/">Ricarica la pagina</a>
+        </div>
+      </div>
+    </template>
+    <noscript>
+      <style>.boot-fallback--loading { display: none; }</style>
+      <div class="boot-fallback boot-fallback--static">
+        <div>
+          <img src="/favicon.svg" alt="" />
+          <strong>TraduLimba</strong>
+          <p>Il traduttore ha bisogno di JavaScript. Attivalo e ricarica la pagina.</p>
+          <p class="boot-fallback__example">Esempio LSC: <em>Buongiorno, come stai?</em> → <strong lang="sc">Bonas dies, comente ses?</strong></p>
+        </div>
+      </div>
+    </noscript>
+    <script src="/boot-fallback.js" defer></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

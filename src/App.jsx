@@ -29,6 +29,7 @@ import {
   saveTranslationHistory,
 } from './features/translation/history'
 import { buildSpeechScript } from './features/translation/speechScript.js'
+import { VERIFIED_EXAMPLES } from './features/translation/examples.js'
 import {
   languageHtmlTag,
   languageLabel,
@@ -48,15 +49,9 @@ const MAX_CHARACTERS = 4000
 const MAX_SPEECH_CHARACTERS = 1000
 
 const VARIANTS = [
-  { id: 'lsc', short: 'Sardu comune', label: 'Limba Sarda Comuna', note: 'Standard scritto' },
-  { id: 'campidanese', short: 'Campidanesu', label: 'Campidanesu', note: 'Assistito · sud' },
-  { id: 'logudorese', short: 'Logudoresu', label: 'Logudoresu', note: 'Assistito · centro-nord' },
-]
-
-const EXAMPLES = [
-  'Buongiorno, come stai?',
-  'La lingua custodisce la memoria di un popolo.',
-  'Dove si trova la fermata dell’autobus?',
+  { id: 'lsc', short: 'Limba Sarda Comuna', label: 'Limba Sarda Comuna', note: 'Norma scritta di riferimento' },
+  { id: 'campidanese', short: 'Campidanese', label: 'Campidanese', note: 'Sud · adattamento assistito' },
+  { id: 'logudorese', short: 'Logudorese', label: 'Logudorese', note: 'Centro-nord · adattamento assistito' },
 ]
 
 const getVariant = (variantId) => (
@@ -182,7 +177,7 @@ function App() {
     if (!output) return ''
     if (source !== 'srd' && target !== 'srd') return resultMeta?.engine || 'Traduzione AI'
     if (resultMeta?.variantApplied === false) {
-      return target === 'srd' ? 'LSC · fallback' : 'Da LSC · fallback'
+      return target === 'srd' ? 'LSC · ripiego' : 'Da LSC · ripiego'
     }
     const effectiveVariant = getVariant(resultMeta?.effectiveVariant || variant)
     return target === 'srd' ? effectiveVariant.short : `Da ${effectiveVariant.short}`
@@ -320,12 +315,12 @@ function App() {
       if (requestId !== requestSequenceRef.current || controller.signal.aborted) return
 
       if (!response.ok) {
-        throw new Error(data.error || 'La traduzione non è disponibile in questo momento.')
+        throw new Error(data.error || 'Il traduttore non risponde in questo momento. Riprova tra poco.')
       }
 
       const translatedText = typeof data.translation === 'string' ? data.translation.trim() : ''
       if (!translatedText) {
-        throw new Error('Il servizio non ha restituito una traduzione valida. Riprova tra poco.')
+        throw new Error('Non ho ricevuto una traduzione valida. Riprova tra poco.')
       }
 
       const variantApplied = data.variantApplied !== false
@@ -383,7 +378,7 @@ function App() {
     } catch (translationError) {
       if (translationError.name === 'AbortError' || requestId !== requestSequenceRef.current) return
       setStatus('error')
-      setError(translationError.message || 'Non sono riuscito a tradurre il testo.')
+      setError(translationError.message || 'Non riesco a tradurre questo testo. Controlla la connessione e riprova.')
     } finally {
       if (requestId === requestSequenceRef.current) requestRef.current = null
     }
@@ -436,7 +431,7 @@ function App() {
         setAudioNotice('')
       }
     } catch {
-      setError('Il browser non consente di leggere gli appunti. Incolla il testo manualmente.')
+      setError('Il browser non mi lascia leggere gli appunti. Incolla il testo con Ctrl/⌘ V.')
     }
   }
 
@@ -447,7 +442,7 @@ function App() {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
     } catch {
-      setError('Non riesco a copiare automaticamente. Seleziona il testo e copialo manualmente.')
+      setError('Non riesco a copiare da solo. Seleziona il testo e copialo con Ctrl/⌘ C.')
     }
   }
 
@@ -505,7 +500,7 @@ function App() {
       if (audioRef.current !== audio) return
       audioRef.current = null
       setAudioStatus('idle')
-      setError('Non riesco a riprodurre l’audio.')
+      setError('Non riesco a riprodurre l’audio. Riprova.')
     }, { once: true })
   }
 
@@ -523,14 +518,14 @@ function App() {
         if (utteranceRef.current !== utterance) return
         utteranceRef.current = null
         setAudioStatus('idle')
-        setError('La voce si è interrotta su questo dispositivo.')
+        setError('La voce si è interrotta. Premi di nuovo Ascolta.')
       },
     )
 
     if (!utterance) {
       setAudioStatus('idle')
       setVoiceSource('idle')
-      setError('La voce non è disponibile su questo dispositivo.')
+      setError('Questo dispositivo non ha una voce disponibile. Prova con un altro browser.')
       return false
     }
 
@@ -691,7 +686,7 @@ function App() {
   }
 
   const clearHistory = () => {
-    if (!window.confirm('Vuoi eliminare tutte le traduzioni salvate su questo dispositivo?')) return
+    if (!window.confirm('Elimino tutte le traduzioni salvate su questo dispositivo? Non potrai recuperarle.')) return
     setHistory([])
     saveTranslationHistory([])
   }
@@ -810,8 +805,9 @@ function App() {
           <div className="hero__kicker"><Sparkles size={15} /> Italiano ↔ Sardu</div>
           <h1 id="hero-title">Ogni parola<br /><em>trova casa.</em></h1>
           <p>
-            Traduci tra italiano e sardo rispettando la varietà che senti più vicina.
-            Semplice, aperto, fatto per migliorare insieme.
+            Traduci tra italiano e sardo nella varietà che senti più vicina.
+            La Limba Sarda Comuna segue la norma scritta; campidanese e logudorese
+            sono adattamenti assistiti.
           </p>
         </section>
 
@@ -851,6 +847,10 @@ function App() {
                   </button>
                 ))}
               </div>
+              <p className="variant-bar__hint">
+                La Limba Sarda Comuna è la norma scritta di riferimento. Campidanese e logudorese
+                sono adattamenti assistiti da verificare con un parlante.
+              </p>
             </div>
 
             <div className="translation-panels">
@@ -909,16 +909,35 @@ function App() {
                   {isLoading ? (
                     <div className="loading-copy">
                       <LoaderCircle className="spin" size={25} />
-                      <span>Stiamo cercando le parole giuste…</span>
+                      <span>Traduzione in corso…</span>
                     </div>
-                  ) : output || 'La traduzione apparirà qui.'}
+                  ) : output || (
+                    <div className="output-example">
+                      <span>Esempio LSC verificato</span>
+                      <p>
+                        <span lang="it">{VERIFIED_EXAMPLES[0].text}</span>
+                        <ArrowRightLeft size={14} aria-hidden="true" />
+                        <strong lang="sc">{VERIFIED_EXAMPLES[0].reference}</strong>
+                      </p>
+                    </div>
+                  )}
                 </div>
                 <div className="text-panel__footer result-actions">
-                  <button type="button" onClick={copyTranslation} disabled={!output}>
+                  <button
+                    type="button"
+                    onClick={copyTranslation}
+                    disabled={!output}
+                    title={output ? 'Copia la traduzione' : 'Traduci un testo per poterlo copiare'}
+                  >
                     {copied ? <Check size={18} /> : <Copy size={18} />}
                     {copied ? 'Copiata' : 'Copia'}
                   </button>
-                  <button type="button" onClick={playTranslation} disabled={!output}>
+                  <button
+                    type="button"
+                    onClick={playTranslation}
+                    disabled={!output}
+                    title={output ? 'Ascolta la traduzione' : 'Traduci un testo per poterlo ascoltare'}
+                  >
                     {audioStatus === 'loading' && <LoaderCircle className="spin" size={18} />}
                     {audioStatus === 'playing' && <Square size={17} fill="currentColor" />}
                     {audioStatus === 'idle' && <Volume2 size={18} />}
@@ -975,10 +994,15 @@ function App() {
               </div>
             )}
 
+            <p className="quality-note">
+              <Info size={16} />
+              <span>Le traduzioni sono automatiche e possono sbagliare. Non usarle senza revisione per testi medici, legali o amministrativi.</span>
+            </p>
+
             <div className="translate-row">
               <div className="engine-note">
                 <ShieldCheck size={17} />
-                <span>Il testo passa ai servizi linguistici; solo la cronologia resta su questo dispositivo.</span>
+                <span>Il testo viene inviato ai servizi di traduzione. La cronologia resta solo su questo dispositivo.</span>
               </div>
               <button
                 type="button"
@@ -994,9 +1018,9 @@ function App() {
 
           <div className="examples" aria-label="Frasi di esempio">
             <span>Prova con</span>
-            {EXAMPLES.map((example) => (
-              <button key={example} type="button" onClick={() => handleExample(example)}>
-                “{example}”
+            {VERIFIED_EXAMPLES.map((example) => (
+              <button key={example.id} type="button" onClick={() => handleExample(example.text)}>
+                “{example.text}”
               </button>
             ))}
           </div>
@@ -1022,7 +1046,7 @@ function App() {
                   <strong lang={languageHtmlTag(item.source)}>{item.input}</strong>
                   <p lang={languageHtmlTag(item.target)}>{item.output}</p>
                   <small>{item.source === 'srd' || item.target === 'srd'
-                    ? (item.variantApplied === false ? 'Sardu comune · fallback' : getVariant(item.effectiveVariant).short)
+                    ? (item.variantApplied === false ? 'Limba Sarda Comuna · ripiego' : getVariant(item.effectiveVariant).short)
                     : (item.engine || 'Traduzione AI')}</small>
                 </button>
               ))}
@@ -1095,10 +1119,10 @@ function App() {
             </button>
             <BrandMark />
             <span className="eyebrow">Perché TraduLimba</span>
-            <h2 id="info-title">Tecnologia al servizio di una lingua viva.</h2>
+            <h2 id="info-title">Un traduttore aperto, con limiti chiari.</h2>
             <p>
-              TraduLimba è un servizio pubblico di traduzione automatica, trasparente sui propri limiti
-              e costruito per accogliere più varietà del sardo.
+              TraduLimba è un servizio pubblico di traduzione automatica tra italiano e sardo.
+              Dichiara i propri limiti e accoglie più varietà della lingua.
             </p>
             <h3>Come viene trattato il testo</h3>
             <p>
